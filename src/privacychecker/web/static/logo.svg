@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Glassbox">
+  <!-- App tile -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1614"/>
+      <stop offset="1" stop-color="#0A1018"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="28" y1="20" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#3DD6C6" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7AA2FF" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="40" y1="24" x2="96" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FF5E8"/>
+      <stop offset="1" stop-color="#3DD6C6" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(64 62) rotate(90) scale(18)">
+      <stop stop-color="#E8FFFB"/>
+      <stop offset="0.35" stop-color="#3DD6C6"/>
+      <stop offset="1" stop-color="#3DD6C6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="url(#tile)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" stroke="#3DD6C6" stroke-opacity="0.22"/>
+
+  <!-- Isometric glass cube (front / top / side) -->
+  <!-- top face -->
+  <path d="M64 28 L96 46 L64 64 L32 46 Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- left face -->
+  <path d="M32 46 L64 64 L64 100 L32 82 Z" fill="#3DD6C6" fill-opacity="0.08" stroke="url(#edge)" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- right face -->
+  <path d="M64 64 L96 46 L96 82 L64 100 Z" fill="#7AA2FF" fill-opacity="0.10" stroke="url(#edge)" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- inner transparency lines -->
+  <path d="M64 40 L80 49 L64 58 L48 49 Z" stroke="#E8FFFB" stroke-opacity="0.35" stroke-width="1.4" fill="none"/>
+  <path d="M64 58 V88" stroke="#E8FFFB" stroke-opacity="0.25" stroke-width="1.3"/>
+
+  <!-- glowing core = the agent, visible through glass -->
+  <circle cx="64" cy="62" r="16" fill="url(#core)" filter="url(#soft)"/>
+  <circle cx="64" cy="62" r="5.5" fill="#E8FFFB"/>
+  <circle cx="64" cy="62" r="9" stroke="#3DD6C6" stroke-opacity="0.9" stroke-width="1.6" fill="none"/>
+
+  <!-- scan arc — monitoring -->
+  <path d="M46 74 C50 84 78 84 82 74" stroke="#7AA2FF" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M50 70 C54 78 74 78 78 70" stroke="#3DD6C6" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

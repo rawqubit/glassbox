@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Glassbox — see what Grok is doing, locally. Live activity, traffic, and full-visibility privacy audit." />
+  <meta name="theme-color" content="#0a1018" />
+  <title>Glassbox · see what Grok is doing</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <img src="/static/logo.svg" width="40" height="40" alt="" />
+      </div>
+      <div class="brand-text">
+        <div class="wordmark-row">
+          <h1 class="wordmark">Glass<span>box</span></h1>
+          <span class="product-for">for Grok</span>
+        </div>
+        <p class="tagline">See what Grok is doing — locally</p>
+      </div>
+      <div class="badges">
+        <span class="badge full" title="Shows complete unredacted local data by default">Full visibility</span>
+        <span class="badge offline" title="Never phones home">Offline</span>
+      </div>
+    </div>
+    <div class="meta" id="meta">connecting…</div>
+    <div class="score-wrap">
+      <span class="score-label">Exposure</span>
+      <div class="score" id="score">—</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Main">
+    <button class="tab active" data-tab="live">Live</button>
+    <button class="tab" data-tab="uploads">Uploads</button>
+    <button class="tab" data-tab="traffic">Traffic</button>
+    <button class="tab" data-tab="audit">Audit</button>
+    <button class="tab" data-tab="secrets">Secrets</button>
+    <button class="tab" data-tab="sessions">Sessions</button>
+  </nav>
+
+  <section id="panel-live" class="panel active">
+    <div class="filters">
+      <label><input type="checkbox" data-kind="session_tool" checked /> Tools</label>
+      <label><input type="checkbox" data-kind="session_update" checked /> Session</label>
+      <label><input type="checkbox" data-kind="fs_change" checked /> Filesystem</label>
+      <label><input type="checkbox" data-kind="socket" checked /> Network</label>
+      <label><input type="checkbox" data-kind="repo_upload" checked /> Repo upload</label>
+      <label><input type="checkbox" data-kind="traffic" checked /> Traffic</label>
+      <label><input type="checkbox" data-kind="process" checked /> Process</label>
+      <label><input type="checkbox" data-kind="log" checked /> Logs</label>
+      <label><input type="checkbox" data-kind="system" checked /> System</label>
+      <input id="filter-text" type="search" placeholder="Filter events…" />
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-clear" type="button">Clear</button>
+    </div>
+    <div class="traffic-bar" id="traffic-bar">
+      <span class="tb-item"><span class="tb-label">Upload</span> <strong id="tb-up">—</strong></span>
+      <span class="tb-item"><span class="tb-label">Download</span> <strong id="tb-down">—</strong></span>
+      <span class="dim" id="tb-src"></span>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <h2>Tools / Session</h2>
+        <div class="feed" id="feed-tools"></div>
+      </div>
+      <div class="col">
+        <h2>Filesystem</h2>
+        <div class="feed" id="feed-fs"></div>
+      </div>
+      <div class="col">
+        <h2>Network / Sockets</h2>
+        <div class="feed" id="feed-net"></div>
+      </div>
+      <div class="col">
+        <h2>Process / Logs</h2>
+        <div class="feed" id="feed-proc"></div>
+      </div>
+    </div>
+    <div class="detail">
+      <h2>Event detail</h2>
+      <pre id="detail">Select an event to inspect full JSON…</pre>
+    </div>
+  </section>
+
+  <section id="panel-uploads" class="panel">
+    <div class="toolbar">
+      <button id="btn-refresh-uploads" type="button">Rescan full log</button>
+      <span class="dim">Same check as <code>rg 'repo_state\.upload' ~/.grok/logs/unified.jsonl</code></span>
+    </div>
+    <div id="uploads-verdict" class="uploads-verdict">Scanning…</div>
+    <div class="traffic-split">
+      <div>
+        <h2 class="section-h">By repo path</h2>
+        <div id="uploads-repos" class="table-wrap"></div>
+        <h2 class="section-h" style="margin-top:1rem">By message</h2>
+        <div id="uploads-msgs" class="table-wrap"></div>
+      </div>
+      <div>
+        <h2 class="section-h">Live repo_state.upload</h2>
+        <div class="feed feed-uploads" id="feed-uploads-live"></div>
+      </div>
+    </div>
+    <h2 class="section-h" style="padding:0 0.75rem">History (full log scan)</h2>
+    <div id="uploads-history" class="table-wrap" style="padding:0 0.75rem 0.75rem"></div>
+    <pre id="uploads-raw" class="dump"></pre>
+  </section>
+
+  <section id="panel-traffic" class="panel">
+    <div class="toolbar">
+      <button id="btn-refresh-traffic" type="button">Refresh</button>
+      <span class="dim" id="traffic-note">Per-process OS counters · attributed by session project path</span>
+    </div>
+    <div class="traffic-summary" id="traffic-summary"></div>
+    <div class="traffic-split">
+      <div>
+        <h2 class="section-h">Per project</h2>
+        <div id="traffic-projects" class="table-wrap"></div>
+      </div>
+      <div>
+        <h2 class="section-h">Live processes</h2>
+        <div id="traffic-processes" class="table-wrap"></div>
+      </div>
+    </div>
+    <pre id="traffic-raw" class="dump"></pre>
+  </section>
+
+  <section id="panel-audit" class="panel">
+    <div class="toolbar">
+      <button id="btn-refresh-audit" type="button">Refresh audit</button>
+      <a id="link-report" href="/api/report.md" target="_blank" rel="noopener">Markdown report</a>
+    </div>
+    <div id="audit-body" class="audit-body">Loading…</div>
+  </section>
+
+  <section id="panel-secrets" class="panel">
+    <div class="panel-intro">Complete credential surface from local Grok data (full visibility mode).</div>
+    <pre id="secrets-body" class="dump">Loading…</pre>
+  </section>
+
+  <section id="panel-sessions" class="panel">
+    <div class="panel-intro">Sessions discovered under ~/.grok (active and historical).</div>
+    <pre id="sessions-body" class="dump">Loading…</pre>
+  </section>
+
+  <footer class="foot">
+    <span class="foot-brand">Glassbox</span>
+    <span class="dim">See what Grok is doing — offline · localhost only · does not modify Grok data</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
