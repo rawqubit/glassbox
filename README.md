@@ -14,6 +14,12 @@ rg 'repo_state\.upload' ~/.grok/logs/unified.jsonl
 ![Offline](https://img.shields.io/badge/network-offline%20only-teal)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+<p align="center">
+  <img src="docs/images/dashboard-uploads.png" alt="Glassbox dashboard — Uploads tab detecting repo_state.upload events" width="100%" />
+</p>
+
+<p align="center"><em>Uploads tab: full-log <code>repo_state.upload</code> scan (paths redacted in this screenshot).</em></p>
+
 ---
 
 ## Features
